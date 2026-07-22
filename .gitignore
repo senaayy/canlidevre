@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Büyük MRI hacimleri (GitHub için uygun değil; yerelde tutun)
+*.nii
+*.nii.gz
+
+# Geçici / lokal
+*.log
+.tmp/
+_*.py

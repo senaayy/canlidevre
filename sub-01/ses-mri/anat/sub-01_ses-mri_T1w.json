@@ -1,0 +1,12 @@
+{
+  "Modality": "MR",
+  "MagneticFieldStrength": 3,
+  "Manufacturer": "GE",
+  "ManufacturersModelName": "Signa_HDxt",
+  "InstitutionName": "TEL_AVIV_MEDICAL_CENTER",
+  "PulseSequenceType": "MPRAGE",
+  "ScanningSequence": "GR",
+  "SequenceVariant": "SP",
+  "MRAcquisitionType": "3D",
+  "SeriesDescription": "T1w"
+}

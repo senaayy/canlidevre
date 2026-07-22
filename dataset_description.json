@@ -1,0 +1,15 @@
+{
+  "Name": "AV Scenes Short Visual Cortex fMRI",
+  "BIDSVersion": "1.8.0",
+  "DatasetType": "raw",
+  "License": "CC0",
+  "Authors": [
+    "Canli Devre Lab"
+  ],
+  "Acknowledgements": "Dataset organized in BIDS format for visual cortex analysis.",
+  "HowToAcknowledge": "Please cite this dataset if you use it in your research.",
+  "Funding": [],
+  "EthicsApprovals": [],
+  "ReferencesAndLinks": [],
+  "DatasetDOI": ""
+}

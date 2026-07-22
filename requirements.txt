@@ -1,0 +1,8 @@
+nibabel
+nilearn
+matplotlib
+seaborn
+pandas
+scipy
+numpy
+scikit-learn

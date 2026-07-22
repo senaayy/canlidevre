@@ -1,0 +1,16 @@
+services:
+  jupyter:
+    build: .
+    container_name: fmri_jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - .:/home/jovyan/work
+    environment:
+      JUPYTER_TOKEN: fmri
+      JUPYTER_ENABLE_LAB: "yes"
+    command: >
+      start-notebook.sh
+      --ServerApp.token=fmri
+      --ServerApp.password=
+      --ServerApp.root_dir=/home/jovyan/work
