@@ -1,15 +1,25 @@
 {
-  "Name": "AV Scenes Short Visual Cortex fMRI",
+  "Name": "Canli Devre — AVScenes_Blind subset analysis",
   "BIDSVersion": "1.8.0",
-  "DatasetType": "raw",
+  "DatasetType": "derivative",
   "License": "CC0",
   "Authors": [
     "Canli Devre Lab"
   ],
-  "Acknowledgements": "Dataset organized in BIDS format for visual cortex analysis.",
-  "HowToAcknowledge": "Please cite this dataset if you use it in your research.",
+  "Acknowledgements": "Source data: OpenNeuro ds002715 (AVScenes_Blind).",
+  "HowToAcknowledge": "Please cite Vetter et al. (2020), Current Biology, and OpenNeuro ds002715 (DOI: 10.18112/openneuro.ds002715.v1.0.0).",
   "Funding": [],
   "EthicsApprovals": [],
-  "ReferencesAndLinks": [],
-  "DatasetDOI": ""
+  "ReferencesAndLinks": [
+    "https://openneuro.org/datasets/ds002715/versions/1.0.0",
+    "https://doi.org/10.18112/openneuro.ds002715.v1.0.0",
+    "Vetter, P., Bola, L., Reich, L., Bennett, M., Muckli, L. & Amedi, A. (2020). Decoding natural sounds in early visual cortex of congenitally blind individuals. Current Biology."
+  ],
+  "DatasetDOI": "10.18112/openneuro.ds002715.v1.0.0",
+  "SourceDatasets": [
+    {
+      "URL": "https://openneuro.org/datasets/ds002715/versions/1.0.0",
+      "DOI": "doi:10.18112/openneuro.ds002715.v1.0.0"
+    }
+  ]
 }
