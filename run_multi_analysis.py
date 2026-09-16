@@ -124,10 +124,21 @@ def analyze_run(subject, task, run):
 
     groups = [df.loc[df["c"] == c, "z"].values for c in ["baseline"] + SOUND_CONDS]
     f, fp = stats.f_oneway(*groups)
+    omnibus_sig = fp < ALPHA
 
     # pooled kontrol
     sound = df.loc[df["c"].isin(SOUND_CONDS), "z"]
     tp, pp = stats.ttest_ind(sound, baseline, equal_var=False)
+
+    # NOT: 3 ayrı koşul testi + aynı ALPHA -> çoklu-karşılaştırma riski. "YES" sadece
+    # en az bir koşul anlamlıysa DEĞİL, omnibus ANOVA da anlamlıysa veriliyor;
+    # aksi halde tek başına şüpheli sayılıp "UNCERTAIN" olarak işaretleniyor.
+    if any_act and omnibus_sig:
+        hypothesis = "YES"
+    elif any_act and not omnibus_sig:
+        hypothesis = "UNCERTAIN"
+    else:
+        hypothesis = "NO"
 
     meta = {
         "subject": subject,
@@ -138,9 +149,10 @@ def analyze_run(subject, task, run):
         "total_vox": n_tot,
         "anova_F": float(f),
         "anova_p": float(fp),
+        "omnibus_sig": bool(omnibus_sig),
         "pooled_t": float(tp),
         "pooled_p": float(pp),
-        "hypothesis": "YES" if any_act else "NO",
+        "hypothesis": hypothesis,
         "activations": [r["condition"] for r in rows if r["sig"] and r["t"] > 0],
         "deactivations": [r["condition"] for r in rows if r["sig"] and r["t"] < 0],
     }

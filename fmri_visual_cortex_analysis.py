@@ -113,12 +113,20 @@ def main():
     results = pd.DataFrame(rows)
     groups = [df.loc[df["Condition"] == c, "BOLD_Z_Score"].values for c in ["baseline"] + SOUND_CONDS]
     f_stat, f_p = stats.f_oneway(*groups)
-    print(f"\nOmnibus ANOVA: F={f_stat:.3f}, p={f_p:.5f}")
+    omnibus_sig = f_p < ALPHA
+    print(f"\nOmnibus ANOVA: F={f_stat:.3f}, p={f_p:.5f} ({'anlamlı' if omnibus_sig else 'anlamlı değil'})")
 
+    # NOT: 3 ayrı koşul testi aynı ALPHA ile yapılıyor -> çoklu-karşılaştırma riski
+    # (tek testte %5 iken, 3 bağımsız testte "en az biri şans eseri anlamlı" ihtimali ~%14'e çıkar).
+    # Bu yüzden karar sadece tek tek koşul testlerine değil, omnibus ANOVA'nın da anlamlı
+    # olmasına bağlı bırakıldı.
     print("\n=== HIPOTEZ CEVABI ===")
-    if any_activation:
+    if any_activation and omnibus_sig:
         act = results.loc[(results["sig"]) & (results["t"] > 0), "condition"].tolist()
         print(f"EVET (koşula bağlı): anlamlı artış → {act}")
+    elif any_activation and not omnibus_sig:
+        act = results.loc[(results["sig"]) & (results["t"] > 0), "condition"].tolist()
+        print(f"BELİRSİZ: {act} kosulunda p<{ALPHA} çıktı ama omnibus ANOVA bunu desteklemiyor (p={f_p:.5f}).")
     else:
         print("Bu ROI/run için anlamlı artış yok.")
 
