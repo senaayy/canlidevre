@@ -96,6 +96,7 @@ def analyze_run(subject, task, run):
 
     rows = []
     any_act = False
+    any_deact = False
     for cond in SOUND_CONDS:
         a = df.loc[df["c"] == cond, "z"]
         if len(a) < 2 or len(baseline) < 2:
@@ -104,6 +105,8 @@ def analyze_run(subject, task, run):
         sig = p < ALPHA
         if sig and t > 0:
             any_act = True
+        if sig and t < 0:
+            any_deact = True
         rows.append(
             {
                 "subject": subject,
@@ -136,6 +139,10 @@ def analyze_run(subject, task, run):
     if any_act and omnibus_sig:
         hypothesis = "YES"
     elif any_act and not omnibus_sig:
+        hypothesis = "UNCERTAIN"
+    elif any_deact and omnibus_sig:
+        hypothesis = "MIXED"
+    elif any_deact and not omnibus_sig:
         hypothesis = "UNCERTAIN"
     else:
         hypothesis = "NO"

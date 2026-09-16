@@ -101,12 +101,15 @@ def main():
     print("\n=== ANA TEST: her ses vs baseline ===")
     rows = []
     any_activation = False
+    any_deactivation = False
     for cond in SOUND_CONDS:
         a = df.loc[df["Condition"] == cond, "BOLD_Z_Score"]
         tt, pp = stats.ttest_ind(a, baseline, equal_var=False)
         sig = pp < ALPHA
         if sig and tt > 0:
             any_activation = True
+        if sig and tt < 0:
+            any_deactivation = True
         rows.append({"condition": cond, "mean_z": a.mean(), "t": tt, "p": pp, "sig": sig})
         print(f"{cond:8s} mean={a.mean():+.3f}  t={tt:+.3f}  p={pp:.5f}{'*' if sig else ''}")
 
@@ -119,7 +122,7 @@ def main():
     # NOT: 3 ayrı koşul testi aynı ALPHA ile yapılıyor -> çoklu-karşılaştırma riski
     # (tek testte %5 iken, 3 bağımsız testte "en az biri şans eseri anlamlı" ihtimali ~%14'e çıkar).
     # Bu yüzden karar sadece tek tek koşul testlerine değil, omnibus ANOVA'nın da anlamlı
-    # olmasına bağlı bırakıldı.
+    # olmasına bağlı bırakıldı; çelişirse BELİRSİZ.
     print("\n=== HIPOTEZ CEVABI ===")
     if any_activation and omnibus_sig:
         act = results.loc[(results["sig"]) & (results["t"] > 0), "condition"].tolist()
@@ -127,8 +130,14 @@ def main():
     elif any_activation and not omnibus_sig:
         act = results.loc[(results["sig"]) & (results["t"] > 0), "condition"].tolist()
         print(f"BELİRSİZ: {act} kosulunda p<{ALPHA} çıktı ama omnibus ANOVA bunu desteklemiyor (p={f_p:.5f}).")
+    elif any_deactivation and omnibus_sig:
+        dea = results.loc[(results["sig"]) & (results["t"] < 0), "condition"].tolist()
+        print(f"KARIŞIK: artış yok; anlamlı düşüş var → {dea}")
+    elif any_deactivation and not omnibus_sig:
+        dea = results.loc[(results["sig"]) & (results["t"] < 0), "condition"].tolist()
+        print(f"BELİRSİZ: {dea} kosulunda anlamlı düşüş var ama omnibus ANOVA bunu desteklemiyor (p={f_p:.5f}).")
     else:
-        print("Bu ROI/run için anlamlı artış yok.")
+        print("HAYIR (bu ROI/run için): hiçbir ses koşulunda anlamlı fark yok.")
 
     sound_all = df.loc[df["Condition"].isin(SOUND_CONDS), "BOLD_Z_Score"]
     t_all, p_all = stats.ttest_ind(sound_all, baseline, equal_var=False)
